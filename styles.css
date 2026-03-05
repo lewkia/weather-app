@@ -1,0 +1,267 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px 60px;
+
+  /* Subtle animated gradient background */
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #0d1b2a 100%);
+}
+
+/* ===== App Wrapper ===== */
+.app-wrapper {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== Header ===== */
+header h1 {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #58a6ff;
+  text-shadow: 0 0 24px rgba(88, 166, 255, 0.3);
+}
+
+/* ===== Search ===== */
+.search-container {
+  display: flex;
+  gap: 10px;
+}
+
+#city-input {
+  flex: 1;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 13px 18px;
+  font-size: 1rem;
+  color: #e6edf3;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#city-input::placeholder {
+  color: #6e7681;
+}
+
+#city-input:focus {
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+}
+
+#search-btn {
+  background: #58a6ff;
+  border: none;
+  border-radius: 10px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #0d1117;
+  transition: background 0.2s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+#search-btn:hover {
+  background: #79b8ff;
+}
+
+#search-btn:active {
+  transform: scale(0.95);
+}
+
+/* ===== Error Message ===== */
+.error-msg {
+  background: rgba(248, 81, 73, 0.12);
+  border: 1px solid rgba(248, 81, 73, 0.4);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #f85149;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ===== Weather Card ===== */
+.weather-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  animation: fadeSlideIn 0.35s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== City Row ===== */
+.city-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#city-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e6edf3;
+}
+
+#country-badge {
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.8rem;
+  color: #8b949e;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Date ===== */
+.date {
+  color: #8b949e;
+  font-size: 0.88rem;
+}
+
+/* ===== Main Info ===== */
+.main-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#weather-icon {
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 0 12px rgba(88, 166, 255, 0.25));
+}
+
+.temp-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.temperature {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #e6edf3;
+}
+
+.feels-like {
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+/* ===== Condition ===== */
+.condition {
+  font-size: 1.05rem;
+  color: #79b8ff;
+  font-weight: 500;
+  text-transform: capitalize;
+  margin-top: -4px;
+}
+
+/* ===== Details Grid ===== */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.detail-card {
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  transition: border-color 0.2s;
+}
+
+.detail-card:hover {
+  border-color: #58a6ff55;
+}
+
+.detail-card svg {
+  color: #58a6ff;
+  opacity: 0.8;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  color: #6e7681;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+.detail-value {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+/* ===== Loader ===== */
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #30363d;
+  border-top-color: #58a6ff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Utility ===== */
+.hidden {
+  display: none !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 360px) {
+  .temperature { font-size: 2.8rem; }
+  #city-name   { font-size: 1.3rem; }
+}
